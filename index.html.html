@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لعبة: الجراثيم بتنتقل إزاي؟</title>
+<meta name="claude:search" content="A Kahoot-style quiz game in Arabic about the five modes of disease transmission: droplet, airborne, contact, vector-borne and common vehicle. Players enter a name, answer ten timed scenario questions with animated germs and confetti, earn points, a rank and a leaderboard, and can send their result by WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap">
+<style>
+:root{--b1:#dff0ff;--b2:#efe3ff;--card:#fff;--ink:#12305a;--mut:#5b7194;--acc:#2563eb;--ok:#16a34a;--no:#e11d48;--bd:#cfe0f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#0b1b36;--b2:#1b1240;--card:#14284a;--ink:#e6f0ff;--mut:#9db4d8;--bd:#2a4372}}
+:root[data-theme="dark"]{--b1:#0b1b36;--b2:#1b1240;--card:#14284a;--ink:#e6f0ff;--mut:#9db4d8;--bd:#2a4372}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--b1),var(--b2)) fixed;min-height:100vh;overflow-x:hidden}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#bg span{position:absolute;bottom:-60px;opacity:.35;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:16px}
+.scr[hidden],[hidden]{display:none!important}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(37,99,235,.15);text-align:center}
+h1{font-size:1.7rem;margin:6px 0;font-weight:900}
+p{color:var(--mut);margin:6px 0}
+.mas{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+input{width:100%;font:inherit;font-size:1.1rem;padding:12px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--ink);text-align:center;margin:10px 0}
+.btn{font:inherit;font-weight:700;font-size:1.1rem;border:0;border-radius:16px;padding:13px 22px;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 5px 0 #1b47a8;transition:transform .1s;text-decoration:none;display:inline-block;margin:6px 4px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1b47a8}
+.btn.alt{background:#ea580c;box-shadow:0 5px 0 #a63e07}
+.pulse{animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}
+.pill{background:var(--card);border:2px solid var(--bd);border-radius:999px;padding:2px 14px}
+.track{height:12px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:12px}
+#bar{height:100%;width:100%;background:linear-gradient(90deg,#16a34a,#eab308,#e11d48);background-size:300% 100%;border-radius:9px}
+#em{font-size:4rem;animation:bob 1.4s ease-in-out infinite;display:inline-block}
+#qt{font-size:1.2rem;font-weight:700;margin:4px 0 0}
+#opts{display:grid;gap:9px;margin-top:12px}
+#opts button{font:inherit;font-weight:700;display:flex;align-items:center;gap:10px;text-align:start;background:var(--card);color:var(--ink);border:2px solid var(--bd);border-inline-start:8px solid var(--c);border-radius:16px;padding:10px 14px;cursor:pointer;transition:transform .15s}
+#opts button:active{transform:scale(.97)}
+#opts button i{font-style:normal;font-size:1.7rem}
+#opts button small{display:block;color:var(--mut);font-weight:400;direction:ltr;text-align:start}
+#opts button.ok{background:#16a34a;color:#fff;border-color:#16a34a;animation:pulse .6s}
+#opts button.ok small{color:#e7ffe9}
+#opts button.no{background:#e11d48;color:#fff;border-color:#e11d48}
+#opts button.no small{color:#ffe4ea}
+#opts.lock button{pointer-events:none}
+.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#fb{margin-top:12px;padding:12px;border-radius:16px;background:var(--b1);animation:pop .3s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.big{font-size:3rem;font-weight:900;color:var(--acc)}
+ol{text-align:start;padding-inline-start:28px;margin:8px 0}
+ol li{padding:3px 0}
+.cf{position:fixed;top:-30px;font-size:1.6rem;z-index:5;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main>
+<section id="start" class="scr card">
+<svg class="mas" viewBox="0 0 120 120" width="130" height="130" aria-hidden="true"><g stroke="#7c3aed" stroke-width="7" stroke-linecap="round"><path d="M60 8v18M60 94v18M8 60h18M94 60h18M23 23l13 13M84 84l13 13M97 23L84 36M36 84L23 97"/></g><circle cx="60" cy="60" r="36" fill="#a78bfa"/><circle cx="48" cy="54" r="8" fill="#fff"/><circle cx="72" cy="54" r="8" fill="#fff"/><circle cx="50" cy="56" r="4" fill="#12305a"/><circle cx="74" cy="56" r="4" fill="#12305a"/><path d="M46 72q14 14 28 0" stroke="#12305a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="38" cy="68" r="5" fill="#f9a8d4" opacity=".7"/><circle cx="82" cy="68" r="5" fill="#f9a8d4" opacity=".7"/></svg>
+<h1>الجراثيم بتنتقل إزاي؟ 🦠</h1>
+<p>Modes of Transmission · Respiratory Care</p>
+<p>١٠ أسئلة · ١٥ ثانية لكل سؤال · كل ما تجاوب أسرع تكسب نقط أكتر!</p>
+<input id="nm" maxlength="24" placeholder="اكتب اسمك هنا" autocomplete="name">
+<button class="btn pulse" id="go">يلا نلعب 🚀</button>
+</section>
+
+<section id="game" class="scr" hidden>
+<div class="top"><span class="pill" id="rdw">سؤال <b id="rd"></b></span><span class="pill">⏱ <b id="tm"></b></span><span class="pill">⭐ <b id="sc">0</b></span></div>
+<div class="track"><div id="bar"></div></div>
+<div class="card" id="qc"><span id="em"></span><p id="qt"></p>
+<div id="opts"></div>
+<div id="fb" hidden><div id="vd" style="font-weight:900;font-size:1.15rem"></div><p id="ex"></p><button class="btn" id="nx">التالي ➡️</button></div>
+</div>
+</section>
+
+<section id="end" class="scr card" hidden>
+<div style="font-size:4rem" id="rk"></div>
+<h1 id="rt"></h1>
+<div class="big"><span id="fs"></span> نقطة</div>
+<p id="fr"></p>
+<a class="btn alt" id="mail" target="_blank" rel="noopener">💬 ابعت نتيجتي على الواتساب</a>
+<button class="btn" id="again">العب تاني 🔄</button>
+<h2 style="margin-bottom:0">🏆 لوحة الأبطال</h2>
+<ol id="lb"></ol>
+</section>
+</main>
+<script>
+var OWNER_WA="201021181369";
+var MODES={d:{n:'Droplet',a:'رذاذ',e:'💦',c:'#2563eb'},a:{n:'Airborne',a:'محمول بالهواء',e:'🌬️',c:'#0891b2'},c:{n:'Contact',a:'تلامس',e:'🤝',c:'#ea580c'},v:{n:'Vector-borne',a:'ناقل (حشرات)',e:'🦟',c:'#16a34a'},w:{n:'Common Vehicle',a:'وسيط مشترك',e:'🚰',c:'#7c3aed'}};
+var Q=[
+['🤧','زميلك عطس وانت واقف جنبه على بعد نص متر','d','رذاذ كبير بيسافر مسافة قصيرة (≤ ١ متر). الوقاية: كمامة وتغطية الكحة وتباعد.'],
+['🏥','مريض سل (TB) بيكح في أوضة مقفولة ومفيهاش تهوية','a','جزيئات صغيرة بتفضل معلقة في الهواء وقت طويل. الوقاية: تهوية كويسة وكمامات تنفسية.'],
+['🤝','سلمت على مريض وبعدها لمست وشك','c','تلامس مباشر مع شخص مصاب. الوقاية: نظافة الإيدين والتطهير المنتظم.'],
+['🦟','ناموسة قرصت شخص مصاب وبعدها قرصتك','v','الحشرات بتنقل المسببات المرضية. الوقاية: طاردات حشرات وتقليل أماكن التكاثر.'],
+['🚰','شربت مية ملوثة','w','الوسيط المشترك: أكل أو مية أو معدات طبية ملوثة.'],
+['📱','مسكت مقبض الباب وموبايل مشترك وبعدها أكلت من غير ما تغسل إيدك','c','الأسطح الملوثة (مقابض، موبايلات) بتنقل العدوى بالتلامس.'],
+['🦠','الحصبة (Measles) بتفضل في الهواء حتى بعد ما المريض يمشي من الأوضة','a','الحصبة والسل وكوفيد-١٩ أمثلة على الانتقال المحمول بالهواء.'],
+['🩺','سماعة طبية اتستخدمت على كذا مريض من غير تعقيم','w','المعدات الطبية المشتركة وسيط مشترك. الوقاية: التعقيم واتباع إجراءات مكافحة العدوى.'],
+['🗣️','مريض بيتكلم وبيرش قطرات كبيرة بتقع بسرعة قدامه','d','الكلام والكحة والعطس بينتجوا رذاذ كبير مسافته قصيرة.'],
+['🧴','رشيت طارد حشرات وفضيت المية الراكدة حوالين البيت. بتحمي نفسك من أنهي نوع؟','v','طاردات الحشرات وتقليل أماكن التكاثر هي وقاية الانتقال بالنواقل.'],
+['🍅','أكلت خضار ملوثة من غير غسيل كويس','w','الأكل الملوث وسيط مشترك. الوقاية: سلامة الأكل والمية.'],
+['😮‍💨','شخص مصاب قعد معاك في مصعد صغير ومقفول، والعدوى بتفضل في الهواء','a','الأماكن الضيقة وضعيفة التهوية بتزود خطر الانتقال المحمول بالهواء.']
+];
+var $=function(s){return document.querySelector(s)};
+var name,qs,i,score,streak,right,tl,locked,timer,N=10;
+var bg=$('#bg');
+for(var k=0;k<14;k++){var s=document.createElement('span');s.textContent=['🦠','💧','😷','🫁','🧼'][k%5];s.style.cssText='left:'+Math.random()*95+'%;font-size:'+(22+Math.random()*30)+'px;animation-duration:'+(12+Math.random()*14)+'s;animation-delay:-'+Math.random()*20+'s';bg.appendChild(s)}
+var opts=$('#opts');
+Object.keys(MODES).forEach(function(k){var m=MODES[k],b=document.createElement('button');b.dataset.k=k;b.style.setProperty('--c',m.c);var ic=document.createElement('i');ic.textContent=m.e;var t=document.createElement('span');t.textContent=m.a;var sm=document.createElement('small');sm.textContent=m.n;t.appendChild(sm);b.appendChild(ic);b.appendChild(t);b.onclick=function(){pick(k)};opts.appendChild(b)});
+function show(id){document.querySelectorAll('.scr').forEach(function(e){e.hidden=e.id!==id})}
+function shk(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function conf(){var a=['🎉','⭐','✨','💙','🎊'];for(var j=0;j<28;j++){var c=document.createElement('span');c.className='cf';c.textContent=a[j%5];c.style.left=Math.random()*100+'%';c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(function(x){x.remove()}.bind(null,c),2200)}}
+function start(){name=$('#nm').value.trim().slice(0,24);if(!name){shk($('#nm'));$('#nm').focus();return}
+qs=Q.slice().sort(function(){return Math.random()-.5}).slice(0,N);i=0;score=0;streak=0;right=0;show('game');ask()}
+function tick(){var v=Math.max(tl,0);$('#bar').style.width=v/15*100+'%';$('#tm').textContent=Math.ceil(v)}
+function ask(){locked=false;var q=qs[i];$('#rd').textContent=(i+1)+' / '+N;$('#sc').textContent=score;$('#em').textContent=q[0];$('#qt').textContent=q[1];$('#fb').hidden=true;opts.className='';opts.querySelectorAll('button').forEach(function(b){b.className=''});tl=15;tick();clearInterval(timer);timer=setInterval(function(){tl-=.1;tick();if(tl<=0){clearInterval(timer);pick(null)}},100)}
+function pick(k){if(locked)return;locked=true;clearInterval(timer);opts.className='lock';var q=qs[i],ok=k===q[2],vd=$('#vd');
+opts.querySelectorAll('button').forEach(function(b){if(b.dataset.k===q[2])b.className='ok';else if(b.dataset.k===k)b.className='no'});
+if(ok){streak++;right++;var g=100+Math.round(tl*5)+Math.min(streak-1,4)*20;score+=g;vd.textContent='✅ برافو! +'+g+(streak>1?' 🔥 ×'+streak:'');vd.style.color='var(--ok)';conf()}
+else{streak=0;vd.textContent=(k===null?'⏰ الوقت خلص! ':'❌ لأ! ')+'الإجابة: '+MODES[q[2]].a;vd.style.color='var(--no)';shk($('#qc'))}
+$('#sc').textContent=score;$('#ex').textContent=q[3];$('#nx').textContent=i+1<N?'التالي ➡️':'شوف النتيجة 🏁';$('#fb').hidden=false}
+function nxt(){i++;if(i<N)ask();else fin()}
+function fin(){show('end');var r=right>=9?['🏆','بطل مكافحة العدوى']:right>=7?['🛡️','حارس الصحة الشاطر']:right>=5?['🧤','متدرب واعد']:['🦠','جرثومة صغيرة، جرب تاني!'];
+$('#rk').textContent=r[0];$('#rt').textContent=name+' · '+r[1];$('#fs').textContent=score;$('#fr').textContent='إجابات صح: '+right+' من '+N;
+var body='الاسم: '+name+'\nالنتيجة: '+score+' نقطة\nإجابات صح: '+right+'/'+N+'\nالتصنيف: '+r[1];
+$('#mail').href='https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent('نتيجة لعبة Modes of Transmission\n'+body);
+var lb=[];try{lb=JSON.parse(localStorage.getItem('mot-lb')||'[]')}catch(e){}
+lb.push({n:name,s:score});lb.sort(function(a,b){return b.s-a.s});lb=lb.slice(0,10);try{localStorage.setItem('mot-lb',JSON.stringify(lb))}catch(e){}
+var ol=$('#lb');ol.textContent='';lb.forEach(function(x){var li=document.createElement('li');li.textContent=x.n+' — '+x.s;ol.appendChild(li)});
+if(right>=7)conf()}
+$('#go').onclick=start;$('#nm').onkeydown=function(e){if(e.key==='Enter')start()};$('#nx').onclick=nxt;$('#again').onclick=function(){show('start')};
+</script>
+</body>
+</html>
